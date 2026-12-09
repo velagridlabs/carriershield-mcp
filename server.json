@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Kkordik/carriershield-mcp",
+  "title": "CarrierShield",
+  "description": "Verify FMCSA USDOT carriers, search by name and batch-screen risk via CarrierShield.",
+  "version": "1.0.0",
+  "websiteUrl": "https://deckme.io",
+  "repository": {
+    "url": "https://github.com/Kkordik/carriershield-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "carriershield-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CARRIERSHIELD_BASE_URL",
+          "description": "API origin. https only (http allowed for localhost / 127.0.0.1).",
+          "default": "https://deckme.io",
+          "isRequired": false
+        },
+        {
+          "name": "CARRIERSHIELD_API_KEY",
+          "description": "Optional API key, sent as the X-API-Key header.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CARRIERSHIELD_TIMEOUT_MS",
+          "description": "Request timeout in milliseconds (1000-60000).",
+          "default": "15000",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

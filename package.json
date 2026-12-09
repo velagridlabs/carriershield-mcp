@@ -1,0 +1,50 @@
+{
+  "name": "carriershield-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.Kkordik/carriershield-mcp",
+  "description": "Official MCP server for CarrierShield: FMCSA USDOT verification, carrier search and batch risk screening.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "fmcsa",
+    "usdot",
+    "freight",
+    "logistics",
+    "compliance"
+  ],
+  "license": "MIT",
+  "author": "VelaGrid Labs",
+  "homepage": "https://deckme.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kkordik/carriershield-mcp.git"
+  },
+  "bugs": "https://github.com/Kkordik/carriershield-mcp/issues",
+  "type": "module",
+  "bin": {
+    "carriershield-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/index.js',0o755)\"",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "node -e \"require('node:fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "test:live": "npm run build && node scripts/live-smoke.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}
