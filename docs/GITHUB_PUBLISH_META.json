@@ -1,5 +1,5 @@
 {
-  "repository": "Kkordik/carriershield-mcp",
+  "repository": "velagridlabs/carriershield-mcp",
   "visibility": "public",
   "description": "Official open-source MCP server for CarrierShield by VelaGrid Labs: FMCSA USDOT verification, carrier search and batch risk screening.",
   "homepage": "https://carriershield.velagridlabs.com",

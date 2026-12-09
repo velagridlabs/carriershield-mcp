@@ -1,7 +1,7 @@
 {
   "name": "carriershield-mcp",
   "version": "1.0.0",
-  "mcpName": "io.github.Kkordik/carriershield-mcp",
+  "mcpName": "io.github.velagridlabs/carriershield-mcp",
   "description": "Official MCP server for CarrierShield: FMCSA USDOT verification, carrier search and batch risk screening.",
   "keywords": [
     "mcp",
@@ -17,9 +17,9 @@
   "homepage": "https://carriershield.velagridlabs.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kkordik/carriershield-mcp.git"
+    "url": "git+https://github.com/velagridlabs/carriershield-mcp.git"
   },
-  "bugs": "https://github.com/Kkordik/carriershield-mcp/issues",
+  "bugs": "https://github.com/velagridlabs/carriershield-mcp/issues",
   "type": "module",
   "bin": {
     "carriershield-mcp": "dist/index.js"

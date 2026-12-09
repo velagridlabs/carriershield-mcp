@@ -17,7 +17,7 @@ Requires Node.js 20 or newer. These snippets install straight from GitHub.
 ### Claude Code
 
 ```bash
-claude mcp add carriershield -- npx -y github:Kkordik/carriershield-mcp
+claude mcp add carriershield -- npx -y github:velagridlabs/carriershield-mcp
 ```
 
 ### Claude Desktop
@@ -29,7 +29,7 @@ Add this to `claude_desktop_config.json` (Settings > Developer > Edit Config), t
   "mcpServers": {
     "carriershield": {
       "command": "npx",
-      "args": ["-y", "github:Kkordik/carriershield-mcp"]
+      "args": ["-y", "github:velagridlabs/carriershield-mcp"]
     }
   }
 }
@@ -44,7 +44,7 @@ Add this to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
   "mcpServers": {
     "carriershield": {
       "command": "npx",
-      "args": ["-y", "github:Kkordik/carriershield-mcp"]
+      "args": ["-y", "github:velagridlabs/carriershield-mcp"]
     }
   }
 }
@@ -53,7 +53,7 @@ Add this to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 ### From a local clone
 
 ```bash
-git clone https://github.com/Kkordik/carriershield-mcp.git
+git clone https://github.com/velagridlabs/carriershield-mcp.git
 cd carriershield-mcp
 npm install
 npm run build

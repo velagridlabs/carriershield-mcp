@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Kkordik/carriershield-mcp",
+  "name": "io.github.velagridlabs/carriershield-mcp",
   "title": "CarrierShield",
   "description": "Verify FMCSA USDOT carriers, search by name and batch-screen risk via CarrierShield.",
   "version": "1.0.0",
   "websiteUrl": "https://carriershield.velagridlabs.com",
   "repository": {
-    "url": "https://github.com/Kkordik/carriershield-mcp",
+    "url": "https://github.com/velagridlabs/carriershield-mcp",
     "source": "github"
   },
   "packages": [
