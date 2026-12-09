@@ -4,9 +4,7 @@
 
 Official open-source MCP server for CarrierShield by VelaGrid Labs (`https://carriershield.velagridlabs.com`).
 
-It lets an MCP client (Claude, Cursor and others) check U.S. DOT / FMCSA motor carriers: verify a
-USDOT number, search by company name, and screen up to 20 carriers at once. It is a thin stdio
-wrapper around the public CarrierShield REST API. The three tools only read data.
+Connect Claude, Cursor, and autonomous logistics workflows to CarrierShield's hosted U.S. DOT / FMCSA verification and deterministic 0–100 double-brokering risk engine in 30 seconds: verify a USDOT number, search by company name, and batch-screen up to 20 carriers at once. Grounded in authoritative federal FMCSA compliance registries for auditable verdicts with zero LLM hallucinations and zero infrastructure to maintain. All three tools are read-only.
 
 CarrierShield scores are an automated aid built from public FMCSA registration records. They are
 not legal advice or insurance verification. Verify operating authority and the Certificate of
