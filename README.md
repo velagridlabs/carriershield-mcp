@@ -1,5 +1,7 @@
 # carriershield-mcp
 
+[![carriershield-mcp MCP server](https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp/badges/score.svg)](https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp)
+
 Official open-source MCP server for CarrierShield by VelaGrid Labs (`https://carriershield.velagridlabs.com`).
 
 It lets an MCP client (Claude, Cursor and others) check U.S. DOT / FMCSA motor carriers: verify a
@@ -186,10 +188,18 @@ npm test           # offline unit tests
 npm run test:live  # builds, then drives the server over MCP stdio against the live API
 ```
 
+## Glama MCP Directory
+
+You can inspect `carriershield-mcp` on [Glama](https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp) before installing to:
+
+- Browse the server's tools (`verify_usdot`, `search_fmcsa_carriers`, `batch_screen_usdots`) and view its quality score
+- Test the server online with [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Links
 
 - CarrierShield: <https://carriershield.velagridlabs.com>
 - REST API docs: <https://carriershield.velagridlabs.com/docs>
+- Glama listing: <https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp>
 
 ## License
 
