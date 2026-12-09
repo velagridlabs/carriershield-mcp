@@ -7,7 +7,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { CarrierShieldClient, type ClientConfig } from "../src/client.js";
 import { createServer } from "../src/server.js";
 
-export const CONFIG: ClientConfig = { baseUrl: "https://deckme.io", timeoutMs: 5000 };
+export const CONFIG: ClientConfig = { baseUrl: "https://carriershield.velagridlabs.com", timeoutMs: 5000 };
 
 export interface Call {
   url: string;

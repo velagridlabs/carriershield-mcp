@@ -15,7 +15,7 @@ startCommand:
       carriershieldBaseUrl:
         type: string
         title: API base URL
-        default: https://deckme.io
+        default: https://carriershield.velagridlabs.com
       carriershieldTimeoutMs:
         type: integer
         title: Request timeout (ms)

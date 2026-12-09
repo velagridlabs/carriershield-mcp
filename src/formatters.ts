@@ -4,7 +4,7 @@
  */
 import type { BatchResponse, CarrierResponse, SearchResponse } from "./client.js";
 
-const REPORT_BASE_URL = "https://deckme.io/carrier/";
+const REPORT_BASE_URL = "https://carriershield.velagridlabs.com/carrier/";
 const MAX_FIELD_LENGTH = 300;
 const MAX_DISCLAIMER_LENGTH = 1000;
 const MAX_TOP_FACTORS = 5;

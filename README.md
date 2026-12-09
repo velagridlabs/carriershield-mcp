@@ -1,6 +1,6 @@
 # carriershield-mcp
 
-Official open-source MCP server for CarrierShield by VelaGrid Labs (`https://deckme.io`).
+Official open-source MCP server for CarrierShield by VelaGrid Labs (`https://carriershield.velagridlabs.com`).
 
 It lets an MCP client (Claude, Cursor and others) check U.S. DOT / FMCSA motor carriers: verify a
 USDOT number, search by company name, and screen up to 20 carriers at once. It is a thin stdio
@@ -100,14 +100,14 @@ Top risk factors:
 - [moderate +12] Missing MCS-150 Biennial Filing Date: ...
 - [moderate +10] Physical Address or Contact Phone Anomaly: ...
 
-Report: https://deckme.io/carrier/184013
+Report: https://carriershield.velagridlabs.com/carrier/184013
 ```
 
 JSON shape (shortened):
 
 ```json
 {
-  "report_url": "https://deckme.io/carrier/184013",
+  "report_url": "https://carriershield.velagridlabs.com/carrier/184013",
   "carrier": { "dot_number": "184013", "legal_name": "SCHNEIDER LOGISTICS INC", "status_label": "Inactive", "power_units": 58 },
   "risk": { "score": 67, "level": "HIGH", "summary": "...", "factors": [], "disclaimer": "..." },
   "cached": true,
@@ -131,13 +131,13 @@ JSON shape (shortened):
 ## 3 carrier(s) matching "SCHNEIDER" in WI
 1. **SCHNEIDER LOGISTICS INC**, USDOT 184013
    Inactive | risk HIGH (67/100) | 58 power units, 55 drivers | GREEN BAY, WI
-   https://deckme.io/carrier/184013
+   https://carriershield.velagridlabs.com/carrier/184013
 2. **SCHNEIDER NATIONAL CARRIERS INC**, USDOT 264184
    Active | risk LOW (0/100) | 9,866 power units, 11,335 drivers | GREEN BAY, WI
-   https://deckme.io/carrier/264184
+   https://carriershield.velagridlabs.com/carrier/264184
 3. **SCHNEIDER AUTO SALES & PARTS INC**, USDOT 860309
    Active | risk LOW (4/100) | 1 power units, 1 drivers | KENOSHA, WI
-   https://deckme.io/carrier/860309
+   https://carriershield.velagridlabs.com/carrier/860309
 ```
 
 ### `batch_screen_usdots`
@@ -154,7 +154,7 @@ JSON shape (shortened):
 Highest risk first:
 - **LOW (0/100)** SCHNEIDER NATIONAL CARRIERS INC, USDOT 264184
   Active | 9,866 power units, 11,335 drivers | flags: none
-  https://deckme.io/carrier/264184
+  https://carriershield.velagridlabs.com/carrier/264184
 
 Not found in FMCSA public records: 999999999. Confirm these numbers before tendering freight.
 ```
@@ -165,7 +165,7 @@ All variables are optional.
 
 | Variable                   | Default             | Meaning |
 | -------------------------- | ------------------- | ------- |
-| `CARRIERSHIELD_BASE_URL`   | `https://deckme.io` | API origin. Must be `https://`; `http://` is accepted only for `localhost` and `127.0.0.1`. |
+| `CARRIERSHIELD_BASE_URL`   | `https://carriershield.velagridlabs.com` | API origin. Must be `https://`; `http://` is accepted only for `localhost` and `127.0.0.1`. |
 | `CARRIERSHIELD_API_KEY`    | unset               | Sent as `X-API-Key` and never logged. The public API does not require a key today. |
 | `CARRIERSHIELD_TIMEOUT_MS` | `15000`             | Request timeout, clamped to 1000-60000. |
 
@@ -188,8 +188,8 @@ npm run test:live  # builds, then drives the server over MCP stdio against the l
 
 ## Links
 
-- CarrierShield: <https://deckme.io>
-- REST API docs: <https://deckme.io/docs>
+- CarrierShield: <https://carriershield.velagridlabs.com>
+- REST API docs: <https://carriershield.velagridlabs.com/docs>
 
 ## License
 

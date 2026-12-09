@@ -35,7 +35,7 @@ test("verify_usdot returns a summary, JSON text and structured content", async (
   const result = await call("verify_usdot", { dot_number: " 000264184 " });
 
   assert.ok(!result.isError);
-  assert.equal(calls[0]?.url, "https://deckme.io/api/v1/carrier/264184");
+  assert.equal(calls[0]?.url, "https://carriershield.velagridlabs.com/api/v1/carrier/264184");
   const headers = calls[0]?.init.headers as Record<string, string>;
   assert.equal(headers["User-Agent"], USER_AGENT);
   assert.equal(headers.Accept, "application/json");
@@ -50,11 +50,11 @@ test("verify_usdot returns a summary, JSON text and structured content", async (
     "Status: Active",
     "9,866 power units, 11,335 drivers",
     "None flagged",
-    "https://deckme.io/carrier/264184",
+    "https://carriershield.velagridlabs.com/carrier/264184",
   ]) {
     assert.ok(summary.includes(expected), `summary missing ${expected}`);
   }
-  const expectedData = { report_url: "https://deckme.io/carrier/264184", ...fixture };
+  const expectedData = { report_url: "https://carriershield.velagridlabs.com/carrier/264184", ...fixture };
   assert.deepEqual(result.structuredContent, expectedData);
   assert.deepEqual(JSON.parse(result.text[1] ?? ""), expectedData);
 });
@@ -141,11 +141,11 @@ test("search_fmcsa_carriers sends normalized params and summarizes results", asy
   });
 
   assert.ok(!result.isError);
-  assert.equal(calls[0]?.url, "https://deckme.io/api/v1/search?q=SCHNEIDER&state=WI&limit=3");
+  assert.equal(calls[0]?.url, "https://carriershield.velagridlabs.com/api/v1/search?q=SCHNEIDER&state=WI&limit=3");
   assert.ok(result.text[0]?.includes('1 carrier(s) matching "SCHNEIDER" in WI'));
   assert.ok(result.text[0]?.includes("risk LOW (0/100)"));
   const data = result.structuredContent as { results: { report_url: string }[] };
-  assert.equal(data.results[0]?.report_url, "https://deckme.io/carrier/264184");
+  assert.equal(data.results[0]?.report_url, "https://carriershield.velagridlabs.com/carrier/264184");
 });
 
 test("search_fmcsa_carriers omits unset params and reports no matches", async (t) => {
@@ -155,7 +155,7 @@ test("search_fmcsa_carriers omits unset params and reports no matches", async (t
   const { call } = await connect(t, impl);
   const result = await call("search_fmcsa_carriers", { query: "A & B" });
 
-  assert.equal(calls[0]?.url, "https://deckme.io/api/v1/search?q=A+%26+B");
+  assert.equal(calls[0]?.url, "https://carriershield.velagridlabs.com/api/v1/search?q=A+%26+B");
   assert.ok(result.text[0]?.includes("No matches"));
 });
 
@@ -174,7 +174,7 @@ test("batch_screen_usdots dedupes, sorts by risk and lists missing numbers", asy
   });
 
   assert.ok(!result.isError);
-  assert.equal(calls[0]?.url, "https://deckme.io/api/v1/batch");
+  assert.equal(calls[0]?.url, "https://carriershield.velagridlabs.com/api/v1/batch");
   assert.equal(calls[0]?.init.method, "POST");
   assert.deepEqual(JSON.parse(String(calls[0]?.init.body)), {
     dot_numbers: ["264184", "184013", "999999999"],
@@ -185,7 +185,7 @@ test("batch_screen_usdots dedupes, sorts by risk and lists missing numbers", asy
   assert.ok(summary.includes("Not found in FMCSA public records: 999999999"));
   const data = result.structuredContent as { results: { report_url: string }[] };
   assert.equal(data.results.length, 2);
-  assert.equal(data.results[1]?.report_url, "https://deckme.io/carrier/184013");
+  assert.equal(data.results[1]?.report_url, "https://carriershield.velagridlabs.com/carrier/184013");
 });
 
 test("invalid arguments return isError without any HTTP request", async (t) => {

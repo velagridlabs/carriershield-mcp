@@ -2,6 +2,6 @@
   "repository": "Kkordik/carriershield-mcp",
   "visibility": "public",
   "description": "Official open-source MCP server for CarrierShield by VelaGrid Labs: FMCSA USDOT verification, carrier search and batch risk screening.",
-  "homepage": "https://deckme.io",
+  "homepage": "https://carriershield.velagridlabs.com",
   "topics": ["mcp", "mcp-server", "fmcsa", "usdot", "freight", "logistics", "compliance"]
 }

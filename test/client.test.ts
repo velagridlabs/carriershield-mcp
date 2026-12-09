@@ -16,8 +16,8 @@ import {
 import { CONFIG, carrierFixture, json, mockFetch } from "./helpers.js";
 
 test("base URL allows https and local http only", () => {
-  assert.equal(parseBaseUrl("https://deckme.io"), "https://deckme.io");
-  assert.equal(parseBaseUrl("https://deckme.io/"), "https://deckme.io");
+  assert.equal(parseBaseUrl("https://carriershield.velagridlabs.com"), "https://carriershield.velagridlabs.com");
+  assert.equal(parseBaseUrl("https://carriershield.velagridlabs.com/"), "https://carriershield.velagridlabs.com");
   assert.equal(parseBaseUrl("https://example.com/proxy/"), "https://example.com/proxy");
   assert.equal(parseBaseUrl("http://127.0.0.1:8000"), "http://127.0.0.1:8000");
   assert.equal(parseBaseUrl("http://localhost:8000"), "http://localhost:8000");
@@ -26,7 +26,7 @@ test("base URL allows https and local http only", () => {
 test("base URL rejects unsafe values", () => {
   for (const bad of [
     "file:///etc/passwd",
-    "ftp://deckme.io",
+    "ftp://carriershield.velagridlabs.com",
     "javascript:alert(1)",
     "data:text/plain,x",
     "http://evil.com",
@@ -34,22 +34,22 @@ test("base URL rejects unsafe values", () => {
     "http://127.0.0.1.evil.com",
     "http://localhost@evil.com",
     "http://0.0.0.0",
-    "https://user:secret@deckme.io",
-    "https://deckme.io/?x=1",
-    "https://deckme.io/#x",
+    "https://user:secret@carriershield.velagridlabs.com",
+    "https://carriershield.velagridlabs.com/?x=1",
+    "https://carriershield.velagridlabs.com/#x",
     "not a url",
   ]) {
     assert.throws(() => parseBaseUrl(bad), ConfigError, bad);
   }
   assert.throws(
-    () => parseBaseUrl("https://user:hunter2@deckme.io"),
+    () => parseBaseUrl("https://user:hunter2@carriershield.velagridlabs.com"),
     (error: Error) => !error.message.includes("hunter2"),
   );
 });
 
 test("configuration defaults and timeout bounds", () => {
   assert.deepEqual(loadConfig({}), {
-    baseUrl: "https://deckme.io",
+    baseUrl: "https://carriershield.velagridlabs.com",
     apiKey: undefined,
     timeoutMs: 15000,
   });

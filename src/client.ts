@@ -2,7 +2,7 @@
 
 export const VERSION = "1.0.0";
 export const USER_AGENT = `CarrierShield-MCP/${VERSION} (+https://github.com/Kkordik/carriershield-mcp)`;
-export const DEFAULT_BASE_URL = "https://deckme.io";
+export const DEFAULT_BASE_URL = "https://carriershield.velagridlabs.com";
 export const DEFAULT_TIMEOUT_MS = 15_000;
 export const MIN_TIMEOUT_MS = 1_000;
 export const MAX_TIMEOUT_MS = 60_000;

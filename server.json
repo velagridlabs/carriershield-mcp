@@ -4,7 +4,7 @@
   "title": "CarrierShield",
   "description": "Verify FMCSA USDOT carriers, search by name and batch-screen risk via CarrierShield.",
   "version": "1.0.0",
-  "websiteUrl": "https://deckme.io",
+  "websiteUrl": "https://carriershield.velagridlabs.com",
   "repository": {
     "url": "https://github.com/Kkordik/carriershield-mcp",
     "source": "github"
@@ -23,7 +23,7 @@
         {
           "name": "CARRIERSHIELD_BASE_URL",
           "description": "API origin. https only (http allowed for localhost / 127.0.0.1).",
-          "default": "https://deckme.io",
+          "default": "https://carriershield.velagridlabs.com",
           "isRequired": false
         },
         {
