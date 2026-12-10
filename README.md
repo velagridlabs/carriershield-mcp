@@ -2,6 +2,8 @@
 
 [![carriershield-mcp MCP server](https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp/badges/score.svg)](https://glama.ai/mcp/servers/velagridlabs/carriershield-mcp)
 
+> **Public Beta:** Verify critical outputs independently while active hardening is underway.
+
 Official open-source MCP server for CarrierShield by VelaGrid Labs (`https://carriershield.velagridlabs.com`).
 
 Connect Claude, Cursor, and autonomous logistics workflows to CarrierShield's hosted U.S. DOT / FMCSA verification and deterministic 0–100 double-brokering risk engine in 30 seconds: verify a USDOT number, search by company name, and batch-screen up to 20 carriers at once. Grounded in authoritative federal FMCSA compliance registries for auditable verdicts with zero LLM hallucinations and zero infrastructure to maintain. All three tools are read-only.
