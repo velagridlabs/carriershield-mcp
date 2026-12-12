@@ -200,14 +200,27 @@ test("works end to end over real fetch against a local server", async (t) => {
   assert.equal((await client.getCarrier("264184")).carrier.dot_number, "264184");
 });
 
-test("version matches package.json and server.json", () => {
-  const read = (name: string) =>
-    JSON.parse(readFileSync(new URL(`../../${name}`, import.meta.url), "utf8"));
-  const pkg = read("package.json");
-  const manifest = read("server.json");
+test("release metadata agrees across package.json, server.json, Dockerfile and README", () => {
+  const read = (name: string) => readFileSync(new URL(`../../${name}`, import.meta.url), "utf8");
+  const pkg = JSON.parse(read("package.json"));
+  const manifest = JSON.parse(read("server.json"));
+  const image = `ghcr.io/velagridlabs/${pkg.name}`;
   assert.equal(pkg.version, VERSION);
+  assert.equal(JSON.parse(read("package-lock.json")).version, VERSION);
   assert.equal(manifest.version, VERSION);
-  assert.equal(manifest.packages[0].version, VERSION);
-  assert.equal(manifest.packages[0].identifier, pkg.name);
   assert.equal(manifest.name, pkg.mcpName);
+
+  // The registry rejects OCI packages that carry a separate version or registryBaseUrl.
+  const [oci] = manifest.packages;
+  assert.equal(oci.registryType, "oci");
+  assert.equal(oci.identifier, `${image}:${VERSION}`);
+  assert.equal(oci.version, undefined);
+  assert.equal(oci.registryBaseUrl, undefined);
+
+  const label = /io\.modelcontextprotocol\.server\.name="([^"]+)"/.exec(read("Dockerfile"));
+  assert.equal(label?.[1], manifest.name);
+
+  const documented = read("README.md").match(new RegExp(`${image}:[\\w.-]+`, "g")) ?? [];
+  assert.ok(documented.length > 0, "README documents the image");
+  assert.deepEqual([...new Set(documented)], [`${image}:${VERSION}`]);
 });

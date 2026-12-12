@@ -36,7 +36,9 @@
     "prepare": "npm run build",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "node -e \"require('node:fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "test:docker": "docker build -t carriershield-mcp . && node scripts/docker-smoke.mjs carriershield-mcp",
     "test:live": "npm run build && node scripts/live-smoke.mjs",
+    "version": "node scripts/sync-version.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

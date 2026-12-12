@@ -14,7 +14,8 @@ Insurance directly before tendering freight.
 
 ## Quickstart
 
-Requires Node.js 20 or newer. These snippets install straight from GitHub.
+The `npx` snippets install straight from GitHub and require Node.js 20 or newer. To run without
+Node.js, use the [Docker image](#docker).
 
 ### Claude Code
 
@@ -65,12 +66,26 @@ Then use `"command": "node"` with `"args": ["/absolute/path/to/carriershield-mcp
 
 ### Docker
 
+The image is published to the GitHub Container Registry and runs the server as a non-root user.
+
 ```bash
-docker build -t carriershield-mcp .
-docker run -i --rm carriershield-mcp
+claude mcp add carriershield -- docker run -i --rm ghcr.io/velagridlabs/carriershield-mcp:1.0.0
 ```
 
-Use `"command": "docker"` with `"args": ["run", "-i", "--rm", "carriershield-mcp"]`.
+For Claude Desktop and Cursor:
+
+```json
+{
+  "mcpServers": {
+    "carriershield": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/carriershield-mcp:1.0.0"]
+    }
+  }
+}
+```
+
+To set a [configuration variable](#configuration), add `"-e", "NAME=value"` before the image name.
 
 ## Tools
 
@@ -186,6 +201,7 @@ npm install        # also builds dist/
 npm run typecheck
 npm test           # offline unit tests
 npm run test:live  # builds, then drives the server over MCP stdio against the live API
+npm run test:docker  # builds the image and checks it over `docker run -i`
 ```
 
 ## Glama MCP Directory
