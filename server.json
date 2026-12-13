@@ -3,7 +3,7 @@
   "name": "io.github.velagridlabs/carriershield-mcp",
   "title": "CarrierShield",
   "description": "Verify FMCSA USDOT carriers, search by name and batch-screen risk via CarrierShield.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "websiteUrl": "https://carriershield.velagridlabs.com",
   "repository": {
     "url": "https://github.com/velagridlabs/carriershield-mcp",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/velagridlabs/carriershield-mcp:1.0.0",
+      "identifier": "ghcr.io/velagridlabs/carriershield-mcp:1.0.2",
       "transport": {
         "type": "stdio"
       },
