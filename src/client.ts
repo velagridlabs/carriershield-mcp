@@ -1,6 +1,6 @@
 /** HTTP client for the CarrierShield REST API (`/api/v1/*`). */
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.2";
 export const USER_AGENT = `CarrierShield-MCP/${VERSION} (+https://github.com/velagridlabs/carriershield-mcp)`;
 export const DEFAULT_BASE_URL = "https://carriershield.velagridlabs.com";
 export const DEFAULT_TIMEOUT_MS = 15_000;

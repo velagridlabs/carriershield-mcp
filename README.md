@@ -71,7 +71,7 @@ Then use `"command": "node"` with `"args": ["/absolute/path/to/carriershield-mcp
 The image is published to the GitHub Container Registry and runs the server as a non-root user.
 
 ```bash
-claude mcp add carriershield -- docker run -i --rm ghcr.io/velagridlabs/carriershield-mcp:1.0.0
+claude mcp add carriershield -- docker run -i --rm ghcr.io/velagridlabs/carriershield-mcp:1.0.2
 ```
 
 For Claude Desktop and Cursor:
@@ -81,7 +81,7 @@ For Claude Desktop and Cursor:
   "mcpServers": {
     "carriershield": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/carriershield-mcp:1.0.0"]
+      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/carriershield-mcp:1.0.2"]
     }
   }
 }
